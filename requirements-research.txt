@@ -1,0 +1,9 @@
+# Optional research extensions (Members 3-5)
+-r requirements.txt
+pyarrow>=15
+seaborn>=0.13
+mlflow>=2.10
+pymc>=5.10
+arviz>=0.17
+gymnasium>=0.29
+stable-baselines3>=2.2

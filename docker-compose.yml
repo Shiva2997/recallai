@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: recallai
+      POSTGRES_PASSWORD: recallai
+      POSTGRES_DB: recallai
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recallai"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: { context: ., dockerfile: Dockerfile.backend }
+    environment:
+      DATABASE_URL: postgresql+psycopg://recallai:recallai@db:5432/recallai
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-to-a-long-random-string-123456}
+      CORS_ORIGINS: http://localhost:3000
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["3000:80"]
+
+volumes:
+  pgdata:
