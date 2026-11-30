@@ -1,0 +1,112 @@
+{
+  "subjects": [
+    {
+      "name": "Python Programming",
+      "description": "Core Python concepts from variables to object-oriented programming.",
+      "topics": [
+        {"name": "Variables", "difficulty": -0.8, "questions": [
+          {"q": "Which of these is a valid Python variable name?", "o": ["2total", "total_2", "total-2", "class"], "a": 1, "e": "Names may contain letters, digits and underscores but cannot start with a digit or be a keyword."},
+          {"q": "After `a = 5; b = a; a = 7`, what is `b`?", "o": ["7", "5", "None", "Error"], "a": 1, "e": "`b` was bound to the integer 5; rebinding `a` doesn't change `b`."},
+          {"q": "What does `x, y = y, x` do?", "o": ["Raises an error", "Copies x into y", "Swaps the values of x and y", "Creates a tuple named x"], "a": 2, "e": "The right side builds a tuple, which is unpacked into the names on the left."},
+          {"q": "Python variables are best described as…", "o": ["Fixed-type memory boxes", "Names bound to objects", "Pointers you must free", "Constants by default"], "a": 1, "e": "Python names refer to objects; the type belongs to the object, not the name."}
+        ]},
+        {"name": "Data Types", "difficulty": -0.5, "questions": [
+          {"q": "What is `type(3 / 2)`?", "o": ["int", "float", "decimal", "complex"], "a": 1, "e": "`/` is true division and always returns a float in Python 3."},
+          {"q": "Which type is immutable?", "o": ["list", "dict", "set", "tuple"], "a": 3, "e": "Tuples cannot be changed after creation."},
+          {"q": "What does `bool('False')` return?", "o": ["False", "True", "None", "Error"], "a": 1, "e": "Any non-empty string is truthy."},
+          {"q": "What is `7 // 2`?", "o": ["3.5", "3", "4", "3.0"], "a": 1, "e": "`//` is floor division; with two ints it returns an int."}
+        ]},
+        {"name": "Conditionals", "difficulty": -0.6, "questions": [
+          {"q": "Which keyword adds another condition to an if block?", "o": ["else if", "elseif", "elif", "orif"], "a": 2, "e": "Python uses `elif`."},
+          {"q": "What does `print('yes' if 0 else 'no')` print?", "o": ["yes", "no", "0", "Error"], "a": 1, "e": "0 is falsy, so the else branch is chosen."},
+          {"q": "What is `not (True and False)`?", "o": ["True", "False", "None", "Error"], "a": 0, "e": "`True and False` is False; `not False` is True."},
+          {"q": "Which expression checks that x is between 1 and 10 inclusive?", "o": ["1 < x < 10", "1 <= x <= 10", "x in 1..10", "x >= 1 or x <= 10"], "a": 1, "e": "Python supports chained comparisons."}
+        ]},
+        {"name": "Loops", "difficulty": -0.3, "questions": [
+          {"q": "How many times does `for i in range(2, 10, 3)` run?", "o": ["2", "3", "4", "8"], "a": 1, "e": "It yields 2, 5, 8."},
+          {"q": "What does `break` do inside a loop?", "o": ["Skips to the next iteration", "Exits the innermost loop", "Exits the function", "Pauses the loop"], "a": 1, "e": "`break` leaves the nearest enclosing loop."},
+          {"q": "When does a loop's `else` block run?", "o": ["Always", "Only on break", "When the loop ends without break", "Never in Python 3"], "a": 2, "e": "The else clause runs if the loop finished normally."},
+          {"q": "Which gives both index and value while iterating a list?", "o": ["zip()", "enumerate()", "range(len())", "items()"], "a": 1, "e": "`enumerate` yields (index, value) pairs."}
+        ]},
+        {"name": "Strings", "difficulty": -0.2, "questions": [
+          {"q": "What is `'python'[1:4]`?", "o": ["pyt", "yth", "ytho", "ython"], "a": 1, "e": "Slicing includes the start index and excludes the end index."},
+          {"q": "What does `'a,b,c'.split(',')` return?", "o": ["'abc'", "['a', 'b', 'c']", "('a','b','c')", "['a,b,c']"], "a": 1, "e": "`split` returns a list of substrings."},
+          {"q": "Which is the idiomatic way to embed variables in a string?", "o": ["'Hi ' + name + '!'", "f'Hi {name}!'", "'Hi %name!'", "'Hi {}!'.join(name)"], "a": 1, "e": "f-strings are clear and fast."},
+          {"q": "What does `'abc' * 2` evaluate to?", "o": ["Error", "'abcabc'", "'aabbcc'", "['abc','abc']"], "a": 1, "e": "Multiplying a string by an int repeats it."}
+        ]},
+        {"name": "Lists", "difficulty": 0.0, "questions": [
+          {"q": "What does `[1, 2, 3][-1]` return?", "o": ["1", "3", "Error", "[3]"], "a": 1, "e": "Negative indices count from the end."},
+          {"q": "Which method adds every element of another list?", "o": ["append", "extend", "insert", "add"], "a": 1, "e": "`extend` adds each item; `append` would add the list as one element."},
+          {"q": "What is `[x * x for x in range(4)]`?", "o": ["[1, 4, 9, 16]", "[0, 1, 4, 9]", "[0, 2, 4, 6]", "[0, 1, 2, 3]"], "a": 1, "e": "range(4) is 0..3, squared."},
+          {"q": "After `a = [1]; b = a; b.append(2)`, what is `a`?", "o": ["[1]", "[1, 2]", "[2]", "Error"], "a": 1, "e": "Both names refer to the same list object."}
+        ]},
+        {"name": "Dictionaries", "difficulty": 0.2, "questions": [
+          {"q": "What does `d.get('k', 0)` return if 'k' is missing?", "o": ["KeyError", "None", "0", "'k'"], "a": 2, "e": "`get` returns the default when the key is absent."},
+          {"q": "Which can NOT be a dictionary key?", "o": ["42", "'name'", "(1, 2)", "[1, 2]"], "a": 3, "e": "Keys must be hashable; lists are mutable and unhashable."},
+          {"q": "What does `{'a': 1, **{'a': 2}}` produce?", "o": ["{'a': 1}", "{'a': 2}", "Error", "{'a': [1, 2]}"], "a": 1, "e": "Later keys overwrite earlier ones."},
+          {"q": "What is the average time complexity of a dict lookup?", "o": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "a": 0, "e": "Dicts are hash tables."}
+        ]},
+        {"name": "Functions", "difficulty": 0.3, "questions": [
+          {"q": "What does a function return if it has no return statement?", "o": ["0", "None", "''", "Error"], "a": 1, "e": "Functions implicitly return None."},
+          {"q": "What is printed by `def f(x, l=[]): l.append(x); return l` then `f(1); print(f(2))`?", "o": ["[2]", "[1, 2]", "[1]", "Error"], "a": 1, "e": "Mutable default arguments are created once and shared between calls."},
+          {"q": "What does `*args` collect?", "o": ["Keyword arguments into a dict", "Extra positional arguments into a tuple", "All arguments into a list", "Nothing"], "a": 1, "e": "`*args` is a tuple of extra positional arguments."},
+          {"q": "What is `(lambda x: x + 1)(2)`?", "o": ["2", "3", "a function", "Error"], "a": 1, "e": "The lambda is called immediately with 2."}
+        ]},
+        {"name": "Exceptions", "difficulty": 0.4, "questions": [
+          {"q": "Which block always runs, error or not?", "o": ["except", "else", "finally", "raise"], "a": 2, "e": "`finally` runs regardless of exceptions."},
+          {"q": "What exception does `int('abc')` raise?", "o": ["TypeError", "ValueError", "SyntaxError", "KeyError"], "a": 1, "e": "The type is right (str) but the value can't be converted."},
+          {"q": "When does a try statement's `else` block run?", "o": ["When an exception occurs", "When no exception occurs", "Always", "Never"], "a": 1, "e": "`else` runs only if the try block raised nothing."},
+          {"q": "How do you raise an error yourself?", "o": ["throw ValueError()", "raise ValueError('msg')", "error ValueError", "except ValueError"], "a": 1, "e": "Use `raise` with an exception instance."}
+        ]},
+        {"name": "Recursion", "difficulty": 0.8, "questions": [
+          {"q": "What must every recursive function have to terminate?", "o": ["A loop", "A base case", "A global variable", "Two parameters"], "a": 1, "e": "The base case stops further recursive calls."},
+          {"q": "What is `f(4)` for `def f(n): return 1 if n <= 1 else n * f(n - 1)`?", "o": ["10", "24", "12", "4"], "a": 1, "e": "4 * 3 * 2 * 1 = 24."},
+          {"q": "Naive recursive Fibonacci has time complexity…", "o": ["O(n)", "O(log n)", "O(2^n)", "O(n^2)"], "a": 2, "e": "Each call branches into two, recomputing subproblems."},
+          {"q": "Which technique avoids recomputing overlapping recursive calls?", "o": ["Memoization", "Iteration over strings", "Exceptions", "Global locks"], "a": 0, "e": "Caching results (e.g. functools.lru_cache) turns it into dynamic programming."}
+        ]},
+        {"name": "Object-Oriented Programming", "difficulty": 0.9, "questions": [
+          {"q": "What is `self` in a method?", "o": ["The class", "The current instance", "A keyword", "The parent class"], "a": 1, "e": "`self` is the instance the method was called on."},
+          {"q": "Which method initialises a new object?", "o": ["__new__", "__init__", "__call__", "__start__"], "a": 1, "e": "`__init__` sets up the instance after creation."},
+          {"q": "How does a subclass call its parent's method?", "o": ["parent.method()", "super().method()", "base.method()", "this.method()"], "a": 1, "e": "`super()` delegates to the next class in the MRO."},
+          {"q": "Defining `__str__` on a class controls…", "o": ["Equality", "Hashing", "The output of print(obj)", "Attribute access"], "a": 2, "e": "`print` and `str()` use `__str__`."}
+        ]}
+      ]
+    },
+    {
+      "name": "Data Structures & Algorithms",
+      "description": "Arrays to graphs: the building blocks of efficient programs.",
+      "topics": [
+        {"name": "Arrays", "difficulty": -0.4, "questions": [
+          {"q": "Accessing an array element by index takes…", "o": ["O(1)", "O(log n)", "O(n)", "O(n^2)"], "a": 0, "e": "Index arithmetic gives direct access."},
+          {"q": "Inserting at the start of a dynamic array of size n costs…", "o": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "a": 2, "e": "Every element must shift right."},
+          {"q": "The two-pointer technique is commonly used to…", "o": ["Hash keys", "Find pairs in a sorted array", "Balance trees", "Encrypt data"], "a": 1, "e": "Move pointers inward from both ends of a sorted array."}
+        ]},
+        {"name": "Stacks & Queues", "difficulty": -0.2, "questions": [
+          {"q": "A stack follows which order?", "o": ["FIFO", "LIFO", "Random", "Priority"], "a": 1, "e": "Last in, first out."},
+          {"q": "Which structure is used for breadth-first search?", "o": ["Stack", "Queue", "Heap", "Trie"], "a": 1, "e": "BFS processes nodes in the order discovered."},
+          {"q": "Which Python type gives O(1) pops from both ends?", "o": ["list", "collections.deque", "tuple", "set"], "a": 1, "e": "`deque` is a double-ended queue."}
+        ]},
+        {"name": "Linked Lists", "difficulty": 0.3, "questions": [
+          {"q": "Finding the k-th node in a singly linked list costs…", "o": ["O(1)", "O(k)", "O(log k)", "O(k^2)"], "a": 1, "e": "You must walk the list node by node."},
+          {"q": "Floyd's tortoise and hare algorithm detects…", "o": ["Duplicates", "A cycle", "The length", "Sorted order"], "a": 1, "e": "If a fast and slow pointer meet, there is a cycle."},
+          {"q": "Reversing a singly linked list in place needs extra space…", "o": ["O(1)", "O(n)", "O(log n)", "O(n^2)"], "a": 0, "e": "Three pointers (prev, curr, next) suffice."}
+        ]},
+        {"name": "Binary Search", "difficulty": 0.1, "questions": [
+          {"q": "Binary search requires the input to be…", "o": ["Unique", "Sorted", "A linked list", "Small"], "a": 1, "e": "It discards half the range by comparing with the middle."},
+          {"q": "Binary search runs in…", "o": ["O(n)", "O(log n)", "O(1)", "O(n log n)"], "a": 1, "e": "The search range halves each step."},
+          {"q": "In Python, the safe midpoint of lo and hi is…", "o": ["(lo + hi) / 2", "(lo + hi) // 2", "lo * hi // 2", "hi - lo"], "a": 1, "e": "Use integer division for an index."}
+        ]},
+        {"name": "Sorting", "difficulty": 0.5, "questions": [
+          {"q": "Merge sort's worst-case time complexity is…", "o": ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"], "a": 1, "e": "It always splits in half and merges in linear time."},
+          {"q": "Quicksort's worst case occurs when…", "o": ["Pivots split evenly", "Pivots are always the min or max", "The array is small", "Elements are unique"], "a": 1, "e": "Unbalanced partitions give O(n^2)."},
+          {"q": "A sort is 'stable' if it…", "o": ["Never crashes", "Keeps equal elements in original order", "Uses O(1) memory", "Runs in O(n)"], "a": 1, "e": "Stability preserves the relative order of equal keys."}
+        ]},
+        {"name": "Trees & Graphs", "difficulty": 0.9, "questions": [
+          {"q": "An in-order traversal of a binary search tree yields…", "o": ["Random order", "Sorted order", "Level order", "Reverse insertion order"], "a": 1, "e": "Left, node, right visits keys in ascending order."},
+          {"q": "Dijkstra's algorithm fails with…", "o": ["Cycles", "Negative edge weights", "Undirected graphs", "Dense graphs"], "a": 1, "e": "It assumes settled distances never decrease."},
+          {"q": "A graph with V vertices stored as an adjacency matrix uses space…", "o": ["O(V)", "O(V + E)", "O(V^2)", "O(E)"], "a": 2, "e": "A V x V matrix regardless of the edge count."}
+        ]}
+      ]
+    }
+  ]
+}

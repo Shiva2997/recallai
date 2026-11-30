@@ -1,0 +1,18 @@
+{
+  "model": "personalized_hlr",
+  "features": [
+    "bias",
+    "sqrt_correct",
+    "sqrt_wrong",
+    "item_difficulty"
+  ],
+  "theta": [
+    0.9333275076892715,
+    1.272365230164037,
+    -0.4507019291819436,
+    -0.5669396033082404
+  ],
+  "tau": 0.9418385772688428,
+  "sigma_p": 0.2749115379183702,
+  "n_train_learners": 704
+}
